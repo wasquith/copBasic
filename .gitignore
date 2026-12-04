@@ -70,3 +70,5 @@ inst/make_wolfCOPtest/zz_chck_wolfCOPtestCIRCsim10kC.txt
 inst/make_wolfCOPtest/zz_chck_wolfCOPtestCLCIRC_plot.pdf
 inst/make_wolfCOPtest/halton_pitest1_quad.pdf
 inst/make_wolfCOPtest/halton_pitest2_vio.pdf
+inst/make_wolfCOPtest/halton_pitest3_haldemo.pdf
+inst/make_wolfCOPtest/halton_pitest4_pidemo.pdf
