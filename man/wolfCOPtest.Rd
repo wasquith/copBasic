@@ -138,7 +138,7 @@ wolfCOPtest(uv[,1], uv[,2], asuv=TRUE, aslist=FALSE)
   legend("bottomright", txt, lwd=c(7,2), col=c("grey50", "red1"), bty="n", cex=0.9) #}
 
 \dontrun{
-  # Here is a cross check in properties of the mathematics computing W.
+  # Here is a cross check in properties of the mathematics computing Sigma.
   # The examples here also show the pass of 2-columns in x; so, a local copy
   # of a simulations is not needed before passing to wolfCOPtest().
   alpha <- 0.05; n <- 42; nsim <- 2000; cop <- P; p <- NULL
@@ -176,12 +176,12 @@ wolfCOPtest(uv[,1], uv[,2], asuv=TRUE, aslist=FALSE)
   # association and will see for this circumstance that wolfCOPtest out performs
   # copula::indepTest by just a small amount by rejecting the NULL more often.
   sample_size <- 100; ALPHA <- 0.05
-  THECOP  <- CLcop; THEPARA <- 0.20; rhoCOP(cop=THECOP, para=0.20) # 0.1358466
+  THECOP  <- CLcop; THEPARA <- 0.20; rhoCOP(cop=THECOP, para=THEPARA) # 0.1358466
 
   nsim <- 2000; digits <- as.integer( floor( log10(nsim) ) )
   J <- copula::indepTestSim(sample_size, 2, N=100000)
 
-  W <- I <- NULL
+  S <- I <- NULL
   for(i in seq_len(nsim)) {
     if(is.null(W)) {
       uv <- copBasic::simCOP( sample_size, cop=THECOP, para=THEPARA )
@@ -190,18 +190,18 @@ wolfCOPtest(uv[,1], uv[,2], asuv=TRUE, aslist=FALSE)
       uv <- copBasic::rCOP(   sample_size, cop=THECOP, para=THEPARA)
     }
     I <- c(I,   copula::indepTest(  uv,         J             )$pvalues[1])
-    W <- c(W, copBasic::wolfCOPtest(uv[,1], uv[,2], asuV=TRUE )$p.value[1])
+    S <- c(S, copBasic::wolfCOPtest(uv[,1], uv[,2], asuV=TRUE )$p.value[1])
   }
 
   par(lend=2, las=1); hyphen <- "\u00ad"
   plot( sort( rank(I) ) / ( length(I) + 1 ), sort(I), type="l", xaxs="i", yaxs="i",
        xlab="Nonexceedance probability", lwd=3, col="grey50",
        ylab=paste0("P", hyphen, "value of respective test of independence"))
-  lines(sort( rank(W) ) / ( length(W) + 1 ), sort(W), col="darkorange1")
+  lines(sort( rank(S) ) / ( length(S) + 1 ), sort(S), col="darkorange1")
   txt <- c(paste0("Independence test (copula::indepTest) has rejection rate = ",
                   round( sum(I < ALPHA) / nsim, digits=digits), ""),
            paste0("Schweizer-Wolff test (copBasic::wolfCOPtest) has rejection rate = ",
-                  round( sum(W < ALPHA) / nsim, digits=digits), ""))
+                  round( sum(S < ALPHA) / nsim, digits=digits), ""))
   legend("topleft", txt, bty="o", box.lty=0, bg=NA, inset=0.02, cex=0.9,
          lwd=c(3,1), col=c("grey50", "darkorange1"))
   mtext(paste0("Empirical distribution of p", hyphen, "values"), line=0.5, font=2) #}
@@ -231,7 +231,7 @@ wolfCOPtest(uv[,1], uv[,2], asuv=TRUE, aslist=FALSE)
 
   xy <- cbind(yy, qq); zmat <- cbind(zul, zur, zvl, zvr)
   swolf <- wolfCOPtest(xy[,1], xy[,2], zmat=zmat, asuv=FALSE, statf=median, rndphi=500)
-  ylim <- log10( range( qq ) ); ylim <- 10^c( floor( ylim[1] ), ceiling( ylim[2] ) )
+  ylim  <- log10( range( qq ) ); ylim <- 10^c( floor( ylim[1] ), ceiling( ylim[2] ) )
   plot(  yy, qq, type="n", log="y", xlab="Water year", ylab="Streamflow", ylim=ylim)
   segments(x=zul, x1=zur, y=qq,  y1=qq,  col="darkgoldenrod3")
   segments(x=yy,  x1=yy,  y=zvl, y1=zvr, col="darkgoldenrod3")
